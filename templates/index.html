@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NSE F&O Bhavcopy Processor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>NSE F&O Bhavcopy Processor</h1>
+            <p class="subtitle">Upload stock symbols to filter and download F&O Bhavcopy data</p>
+        </header>
+
+        <main>
+            <!-- File Upload Section -->
+            <section class="upload-section">
+                <h2>Step 1: Upload Symbol File(s)</h2>
+                <p class="instructions">Upload one or more .txt or .csv files containing NSE stock symbols (one per line)</p>
+                
+                <div class="file-input-wrapper">
+                    <input type="file" 
+                           id="fileInput" 
+                           accept=".txt,.csv" 
+                           class="file-input"
+                           multiple>
+                    <label for="fileInput" class="file-input-label">
+                        <span class="file-icon">📁</span>
+                        <span id="fileNameDisplay">Choose file(s)...</span>
+                    </label>
+                </div>
+                
+                <button id="uploadButton" class="btn btn-primary" disabled>
+                    Upload Symbols
+                </button>
+                
+                <div id="uploadStatus" class="status-message"></div>
+            </section>
+
+            <!-- Process Section -->
+            <section class="process-section">
+                <h2>Step 2: Process Bhavcopy</h2>
+                <p class="instructions">Fetch and filter the latest NSE F&O Bhavcopy data</p>
+                
+                <div class="output-options">
+                    <label class="radio-option">
+                        <input type="radio" name="outputType" value="combined" checked>
+                        <span>Combined Excel (all symbols in one file)</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="outputType" value="separate">
+                        <span>Separate Excel files (one per uploaded file)</span>
+                    </label>
+                </div>
+                
+                <button id="processButton" class="btn btn-primary" disabled>
+                    Fetch & Process Bhavcopy
+                </button>
+                
+                <!-- Progress Indicator (hidden initially) -->
+                <div id="progressIndicator" class="progress-indicator" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-bar-fill"></div>
+                    </div>
+                    <p class="progress-text">Processing... Please wait</p>
+                </div>
+            </section>
+
+            <!-- Download Section -->
+            <section class="download-section">
+                <h2>Step 3: Download Results</h2>
+                <p class="instructions">Download the filtered Excel file with Call and Put options</p>
+                
+                <!-- Download Button (hidden initially) -->
+                <button id="downloadButton" class="btn btn-success" style="display: none;">
+                    Download Excel File
+                </button>
+                
+                <div id="downloadInfo" class="info-message"></div>
+            </section>
+
+            <!-- Error Message Display Area -->
+            <div id="errorDisplay" class="error-message" style="display: none;">
+                <span class="error-icon">⚠️</span>
+                <span id="errorText"></span>
+                <button id="closeError" class="close-btn">&times;</button>
+            </div>
+        </main>
+
+        <footer>
+            <p>NSE F&O Bhavcopy Processor &copy; 2024</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

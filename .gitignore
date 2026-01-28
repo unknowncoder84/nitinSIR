@@ -1,0 +1,83 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+ENV/
+env/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+app.log
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.hypothesis/
+
+# Application specific
+test_output.xlsx
+test2.xlsx
+*.xlsx
+*.zip
+test_symbols*.txt
+
+# Documentation (temporary)
+*_SUMMARY.md
+*_GUIDE.md
+FORMATTING_FIXED.md
+ENHANCEMENTS_SUMMARY.md
+FINAL_IMPLEMENTATION_SUMMARY.md
+TEST_MULTI_FILE_GUIDE.md
+test_excel_formatting.py
+debug_numeric.py
+check_excel.py
+
+# Keep important docs
+!README.md
+!ANALYZER_README.md
+!QUICK_START_ANALYZER.md
+
+# Environment variables
+.env
+.env.local
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# OS
+Thumbs.db
+.DS_Store
